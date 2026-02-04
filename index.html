@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💘</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff5f7e, #ff9a9e);
+    }
+
+    .card {
+      background: white;
+      padding: 40px 45px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+      z-index: 2;
+      max-width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    h1 {
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .buttons {
+      position: relative;
+      height: 90px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #ccc;
+      position: absolute;
+      left: 140px;
+      top: 0;
+    }
+
+    #next {
+      background: #ff4d6d;
+      color: white;
+      margin-top: 25px;
+    }
+
+    .float {
+      position: fixed;
+      bottom: -30px;
+      font-size: 22px;
+      animation: floatUp linear infinite;
+      opacity: 0.9;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>Mishaal Will you be my Valentine? 💖</h1>
+    <div class="buttons">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+
+  <audio id="kiss" src="https://www.soundjay.com/human/kiss-1.mp3"></audio>
+
+  <script>
+    const card = document.getElementById("card");
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const kiss = document.getElementById("kiss");
+
+    let yesScale = 1;
+
+    function moveNo() {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      yesScale += 0.1;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("touchstart", moveNo);
+
+    yesBtn.addEventListener("click", () => {
+      kiss.play();
+      showLoveLetter();
+    });
+
+    function showLoveLetter() {
+  card.innerHTML = `
+    <h1>For You, Mishaal 💌</h1>
+    <p>
+      Mishaal, I just want you to know how much you truly mean to me.
+      No matter how busy life gets, you’re always on my mind.
+      I miss you in ways that are hard to put into words — your voice,
+      your smile, and the way you make everything feel warm and safe.
+    </p>
+    <p>
+      Loving you feels so natural, like something my heart chose without hesitation.
+      Even when we’re apart, you’re always with me — in my thoughts,
+      in my prayers, and in every little moment that reminds me of you.
+      You’re not just my Valentine… you’re my favorite person,
+      my comfort, my happiness.
+    </p>
+    <p>
+      I can’t wait to spend more time with you, make memories together,
+      laugh endlessly, and love you more with every single day.
+      This page is just a small piece of what my heart feels for you,
+      today and always.
+    </p>
+
+    <p>
+      At the End Jaaneman remember I always Love you tery bagir ab life adhori se 
+    lagti hai ik hum long distace me hain but still tu mujhy irl me logon se barh kr
+     hai mera pyar tery liye hamesha aysy hi rahy ga💕.
+      </P>
+    <button id="next">Next ➝</button>
+  `;
+
+  document.getElementById("next").addEventListener("click", finalScreen);
+}
+
+    
+
+    function finalScreen() {
+      card.innerHTML = `
+        <h1>YAYYYY!!! 💕🥰</h1>
+        <p>
+          I knew you’d say yes 😘<br><br>
+          You just made my Valentine’s Day perfect 💘<br>
+          I’m so lucky to have you ❤️
+        </p>
+      `;
+
+      for (let i = 0; i < 120; i++) {
+        setTimeout(createFloat, i * 40);
+      }
+    }
+
+    function createFloat() {
+      const el = document.createElement("div");
+      el.className = "float";
+      el.textContent = Math.random() > 0.5 ? "💖" : "🌹";
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.body.appendChild(el);
+
+      setTimeout(() => el.remove(), 8000);
+    }
+
+    setInterval(createFloat, 600);
+  </script>
+
+</body>
+</html>
